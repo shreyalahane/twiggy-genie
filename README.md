@@ -8,12 +8,21 @@ It has three parts:
 2. **Twiggy MCP server** at `/mcp` (Streamable HTTP, bearer token per user) exposing the required MCP tools plus preference memory.
 3. **Genie web app** at `/genie`: streaming chat UI with visible tool calls, a live cart panel, "Order my usual" and live order tracking.
 
+## Live deployment
+
+The live service is deployed on Railway with hosted MySQL and Groq `openai/gpt-oss-120b`:
+
+- Genie web app: https://backend-production-b30d34d9.up.railway.app/genie
+- API docs: https://backend-production-b30d34d9.up.railway.app/docs
+- MCP endpoint: https://backend-production-b30d34d9.up.railway.app/mcp
+- Eval token endpoint: `POST https://backend-production-b30d34d9.up.railway.app/api/eval/token`
+
 ## Tech stack
 
 - Python / FastAPI
 - MySQL (SQLAlchemy + PyMySQL)
 - MCP Python SDK (FastMCP, Streamable HTTP)
-- LangGraph + Qwen2.5:3b through Ollama
+- LangGraph + Groq `openai/gpt-oss-120b` in production, with local Ollama `qwen2.5:3b` fallback
 - Vanilla HTML/CSS/JS Genie web app served by FastAPI
 
 ## Project structure
@@ -72,13 +81,29 @@ OLLAMA_MODEL=qwen2.5:3b
 OLLAMA_BASE_URL=
 ```
 
-Set `OLLAMA_BASE_URL` when using a remote or tunneled Ollama server, for example `https://your-ollama-host.example.com`. For deployment use a hosted MySQL database and a reachable Ollama/LLM endpoint; do not point the live service at localhost.
+Set `OLLAMA_BASE_URL` when using a remote or tunneled Ollama server, for example `https://your-ollama-host.example.com`.
+
+For a hosted OpenAI-compatible LLM instead of Ollama, set:
+
+```env
+LLM_PROVIDER=groq
+LLM_API_KEY=your_groq_api_key
+LLM_MODEL=openai/gpt-oss-120b
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MAX_TOKENS=1536
+LLM_REASONING_EFFORT=low
+LLM_FALLBACK_MODELS=openai/gpt-oss-20b
+```
+
+Supported `LLM_PROVIDER` values: `groq`, `openrouter`, `openai`, `custom`. Leave `LLM_PROVIDER` empty to keep using Ollama. `LLM_FALLBACK_MODELS` is an optional comma-separated list of models used when the primary hosted model is rate-limited; the live deployment uses Groq `openai/gpt-oss-120b` with `openai/gpt-oss-20b` fallback. `LLM_MAX_TOKENS` keeps request size below free-tier TPM limits. For deployment use a hosted MySQL database and a reachable LLM endpoint; do not point the live service at localhost. Set `MCP_ALLOWED_HOSTS` if the MCP endpoint is served from an additional hostname.
 
 ### 3. Seed the database
 
 ```bash
 python scripts/seed_database.py
 ```
+
+The seed script creates the database if needed, applies `scripts/schema.sql` (`CREATE TABLE IF NOT EXISTS`), and imports the dataset. It reads `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` from the environment when set; otherwise it uses localhost/root and prompts for the password.
 
 The agent memory tables (`agent_conversations`, `agent_messages`) are created automatically on the first authenticated chat request.
 
@@ -251,14 +276,15 @@ The suite covers JSON parsing, menu formatting, deterministic dish selection, qu
 ## Known limitations
 
 - The order simulator advances statuses when `POST /api/orders/simulate-status` is called; the SSE tracking stream pushes those changes but does not advance statuses by itself.
-- Local Ollama and local MySQL must be replaced with hosted services for the live deployment.
-- The one eval failure remains intent 5 (`order 10 paneer biryanis for the office`): the local 3B model asks how many dishes to order instead of checking the ₹2,000 threshold.
+- The live deployment uses hosted Railway MySQL and Groq; local Ollama/MySQL remain supported for development.
+- Groq's free tier has tight per-minute and daily request limits; the service uses a compact hosted prompt, capped output tokens (`LLM_MAX_TOKENS`) and a model fallback to stay within them.
+- The one eval failure remains intent 5 (`order 10 paneer biryanis for the office`): the model shows the menu instead of asking for confirmation that the total exceeds ₹2,000.
 
 ## Deployment notes
 
-For a live link that stays up after submission:
+The live deployment is running on Railway at `https://backend-production-b30d34d9.up.railway.app` with a hosted MySQL service seeded using `scripts/seed_database.py` and Groq as the LLM provider.
 
-1. Use a hosted MySQL database and run `python scripts/seed_database.py` (from the project root with DB env vars set).
+1. Use a hosted MySQL database and run `python scripts/seed_database.py` (from the project root with DB env vars set). The temporary public MySQL TCP proxy was removed after seeding.
 2. Deploy the FastAPI backend and expose `/api`, `/mcp`, and `/genie`. Docker build/run:
 
 ```bash
@@ -266,6 +292,7 @@ docker build -t twiggy-genie .
 docker run --env-file .env -p 8000:8000 twiggy-genie
 ```
 
-3. Set `MCP_SERVER_URL` to the deployed public URL ending in `/mcp`.
-4. Point the agent at a reachable Ollama/LLM service through `OLLAMA_BASE_URL`.
-5. Add the live URL here and re-run `scripts/run_evals.py` against it after deployment.
+3. Set `MCP_SERVER_URL` to the deployed public URL ending in `/mcp`, plus `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL`, `LLM_MAX_TOKENS`, `LLM_REASONING_EFFORT`, and optional `LLM_FALLBACK_MODELS`.
+4. Add the live URL here and re-run `scripts/run_evals.py` against it after deployment.
+
+For Railway: create a Railway account token, set `RAILWAY_TOKEN` plus the hosted MySQL and `LLM_*` env vars, and deploy the repository root Dockerfile. The live backend service uses MySQL's private Railway hostname (`mysql.railway.internal`) and the service's `RAILWAY_PUBLIC_DOMAIN` for MCP host validation.

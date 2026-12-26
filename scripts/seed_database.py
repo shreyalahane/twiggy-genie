@@ -1,6 +1,7 @@
 
 import json
 import getpass
+import os
 from pathlib import Path
 
 import mysql.connector
@@ -28,21 +29,38 @@ def main():
     print(f"Restaurants loaded: {len(restaurants)}")
     print(f"Dishes loaded: {len(dishes)}")
 
-    # Ask for database password without displaying it
-    password = getpass.getpass("Enter MySQL root password: ")
+    host = os.getenv("DB_HOST", "localhost")
+    port = int(os.getenv("DB_PORT", "3306"))
+    user = os.getenv("DB_USER", "root")
+    database = os.getenv("DB_NAME", "twiggy_genie")
+    password = os.getenv("DB_PASSWORD") or getpass.getpass(
+        "Enter MySQL password: "
+    )
 
     connection = None
 
     try:
         connection = mysql.connector.connect(
-            host="localhost",
-            port=3306,
-            user="root",
-            password=password,
-            database="twiggy_genie"
+            host=host,
+            port=port,
+            user=user,
+            password=password
         )
 
         cursor = connection.cursor()
+        cursor.execute(f"CREATE DATABASE IF NOT EXISTS `{database}`")
+        cursor.execute(f"USE `{database}`")
+
+        schema_path = PROJECT_DIR / "scripts" / "schema.sql"
+        if schema_path.exists():
+            schema_sql = schema_path.read_text(encoding="utf-8")
+            schema_sql = "\n".join(
+                line for line in schema_sql.splitlines()
+                if not line.strip().startswith("--")
+            )
+            for statement in schema_sql.split(";"):
+                if statement.strip():
+                    cursor.execute(statement)
 
         # 1. Insert restaurants
         print("\nImporting restaurants...")
