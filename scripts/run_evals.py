@@ -349,7 +349,7 @@ def main():
         "average_tool_calls": round(average_tool_calls, 2),
         "average_latency_seconds": round(average_latency, 2),
         "estimated_cost_usd": 0.0,
-        "cost_note": "Local Ollama qwen2.5:3b is used, so API cost is Rs.0."
+        "cost_note": "Estimated API cost is $0 for local Ollama and free hosted tiers."
     }
 
     output = {

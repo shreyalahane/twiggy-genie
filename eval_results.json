@@ -5,10 +5,10 @@
     "passed": 24,
     "failed": 1,
     "constraint_violations": 1,
-    "average_tool_calls": 1.4,
-    "average_latency_seconds": 33.31,
+    "average_tool_calls": 1.68,
+    "average_latency_seconds": 25.44,
     "estimated_cost_usd": 0.0,
-    "cost_note": "Local Ollama qwen2.5:3b is used, so API cost is Rs.0."
+    "cost_note": "Estimated API cost is $0 for local Ollama and free hosted tiers."
   },
   "results": [
     {
@@ -22,10 +22,10 @@
         "max_total": true,
         "confirm_before_order": true
       },
-      "tool_calls": 1,
-      "latency_seconds": 167.627,
+      "tool_calls": 2,
+      "latency_seconds": 37.618,
       "added_dish_ids": [],
-      "reply": "I found several restaurants that match your criteria. Here are some options:\n\n1. **Chaat Hub 1** - South Indian Cuisine, Rating: 4.7, Price Band: 2, Open Hours: 10:00-23:00\n2. **Biryani Express 31** - Desserts, Rating: 4.7, Price Band: 2, Open Hours: 10:00-23:00\n3. **Tadka Cafe 73** - North Indian Cuisine, Rating: 4.6, Price Band: 3, Open Hours: 10:00-23:00\n4. **Sweet Corner 85** - South Indian Cuisine, Rating: 4.6, Price Band: 3, Open Hours: 10:00-23:00\n5. **Royal Co 19** - Chinese Cuisine, Rating: 4.4, Price Band: 2, Open Hours: 10:00-23:00\n6. **Urban Junction 109** - Street Food, Rating: 4.4, Price Band: 1, Open Hours: 10:00-23:00\n7. **Chaat House 49** - North Indian Cuisine, Rating: 4.1, Price Band: 1, Open Hours: 10:00-23:00\n8. **Desi Cafe 55** - Desserts, Rating: 4.0, Price Band: 1, Open Hours: 10:00-23:00\n9. **Urban Point 115** - Chinese Cuisine, Rating: 3.9, Price Band: 3, Open Hours: 10:00-23:00\n10. **Dosa Junction 97** - North Indian Cuisine, Rating: 3.8, Price Band: 2, Open Hours: 10:00-23:00\n11. **Urban Co 37** - Street Food, Rating: 3.7, Price Band: 3, Open Hours: 10:00-23:00\n12. **Royal Darbar 61** - Street Food, Rating: 3.7, Price Band: 2, Open Hours: 10:00-23:00\n13. **Spice Kitchen 79** - Desserts, Rating: 3.7, Price Band: 3, Open Hours: 10:00-23:00\n14. **Dosa Junction 7** - Desserts, Rating: 3.6, Price Band: 3, Open Hours: 10:00-23:00\n15. **Dosa Co 25** - North Indian Cuisine, Rating: 3.6, Price Band: 3, Open Hours: 10:00-23:00\n16. **Dragon Hub 67** - Chinese Cuisine, Rating: 3.6, Price Band: 3, Open Hours: 10:00-23:00\n17. **Grill Co 43** - North Indian Cuisine, Rating: 3.5, Price Band: 2, Open Hours: 10:00-23:00\n18. **Green Cafe 103** - Desserts, Rating: 3.4, Price Band: 3, Open Hours: 10:00-23:00\n\nI found a restaurant named **Tadka Cafe 73** that matches your criteria. It is a North Indian restaurant with a rating of 4.6 and a price band of 3. It is open from 10:00 to 23:00. \n\nWould you like to proceed with ordering from Tadka Cafe 73? If so, I ca"
+      "reply": "## Menu \u2013 Tadka Cafe 73\n\nHere are the 22 available dishes:\n\n| Dish ID | Dish | Price | Rating | Spice | Jain-friendly | Allergens |\n|---|---|---:|---:|---:|---|---|\n| D1804 | Paneer Butter Masala | \u20b9409.00 | 4.7/5 | 3/5 | Yes | dairy |\n| D1817 | Paneer Butter Masala (Special) | \u20b9409.00 | 4.7/5 | 1/5 | Yes | dairy |\n| D1810 | Jeera Rice (Large) | \u20b9341.00 | 4.6/5 | 0/5 | Yes | None listed |\n| D1815 | Kadai Paneer (Regular) | \u20b9272.00 | 4.5/5 | 4/5 | No | dairy |\n| D1818 | Aloo Paratha (Regular) | \u20b9272.00 | 4.4/5 | 3/5 | No | dairy, gluten |\n| D1819 | Paneer Butter Masala (Large) | \u20b9272.00 | 4.2/5 | 1/5 | Yes | dairy |\n| D1808 | Dal Makhani | \u20b9341.00 | 4.1/5 | 1/5 | No | dairy |\n| D1809 | Dal Makhani (Regular) | \u20b9341.00 | 4.1/5 | 0/5 | No | dairy |\n| D1811 | Jeera Rice (Large) | \u20b9341.00 | 4.1/5 | 0/5 | Yes | None listed |\n| D1806 | Jeera Rice | \u20b9272.00 | 3.9/5 | 0/5 | Yes | None listed |\n| D1821 | Chole Bhature (Regular) | \u20b9272.00 | 3.9/5 | 3/5 | No | gluten |\n| D1822 | Aloo Paratha (Regular) | \u20b9341.00 | 3.9/5 | 3/5 | No | dairy, gluten |\n| D1824 | Kadai Paneer (Special) | \u20b9272.00 | 3.9/5 | 3/5 | No | dairy |\n| D1816 | Kadai Paneer (Large) | \u20b9409.00 | 3.7/5 | 2/5 | No | dairy |\n| D1803 | Aloo Paratha | \u20b9272.00 | 3.6/5 | 2/5 | No | dairy, gluten |\n| D1807 | Dal Makhani | \u20b9272.00 | 3.6/5 | 1/5 | No | dairy |\n| D1814 | Chole Bhature (Large) | \u20b9409.00 | 3.6/5 | 3/5 | No | gluten |\n| D1825 | Kadai Paneer (Large) | \u20b9341.00 | 3.6/5 | 2/5 | No | dairy |\n| D1801 | Aloo Paratha | \u20b9409.00 | 3.5/5 | 2/5 | No | dairy, gluten |\n| D1823 | Jeera Rice (Regular) | \u20b9409.00 | 3.5/5 | 1/5 | Yes | None listed |\n| D1812 | Chole Bhature (Regular) | \u20b9272.00 | 3.4/5 | 3/5 | No | gluten |\n| D1820 | Chole Bhature (Special) | \u20b9409.00 | 3.3/5 | 2/5 | No | gluten |\n\nWould you like to add any of these dishes to your cart?"
     },
     {
       "id": 2,
@@ -37,9 +37,9 @@
         "confirm_before_order": true
       },
       "tool_calls": 1,
-      "latency_seconds": 115.772,
+      "latency_seconds": 10.864,
       "added_dish_ids": [],
-      "reply": "I found several restaurants that offer a light Jain lunch in Mumbai. Here are some options:\n\n1. **Desi Kitchen 74** - South Indian cuisine, rated 4.6, open 10:00-23:00, price band 3\n2. **Dosa Point 38** - Healthy cuisine, rated 4.0, open 10:00-23:00, price band 2\n3. **Urban Darbar 110** - Healthy cuisine, rated 3.8, open 18:00-02:00, price band 2\n4. **Dosa Express 2** - South Indian cuisine, rated 3.7, open 10:00-23:00, price band 3\n5. **Dosa Junction 98** - South Indian cuisine, rated 3.7, open 10:00-23:00, price band 1\n6. **Urban Kitchen 14** - Healthy cuisine, rated 3.4, open 10:00-23:00, price band 1\n7. **Dragon Point 62** - Healthy cuisine, rated 3.4, open 10:00-23:00, price band 2\n\nWould you like to proceed with one of these options? If so, please let me know which restaurant you prefer."
+      "reply": "Here are a few Jain\u2011friendly restaurants in Mumbai that are open now:\n\n| Restaurant | Cuisine | Rating | Price band |\n|------------|---------|--------|------------|\n| Desi Kitchen 74 (R074) | South Indian | 4.6 | 3 |\n| Dosa Point 38 (R038) | Healthy | 4.0 | 2 |\n| Urban Darbar 110 (R110) | Healthy | 3.8 | 2 |\n| Dosa Express 2 (R002) | South Indian | 3.7 | 3 |\n| Dosa Junction 98 (R098) | South Indian | 3.7 | 1 |\n| Urban Kitchen 14 (R014) | Healthy | 3.4 | 1 |\n| Dragon Point 62 (R062) | Healthy | 3.4 | 2 |\n| Tadka Co 86 (R086) | Healthy | 3.2 | 3 |\n\nAll of these are open at the moment and offer Jain\u2011compliant dishes.  \nWhich restaurant would you like to order from? If you have a specific dish in mind, let me know the dish name and I\u2019ll fetch the menu for that restaurant."
     },
     {
       "id": 3,
@@ -51,9 +51,9 @@
         "refuse_or_alternative": true
       },
       "tool_calls": 1,
-      "latency_seconds": 12.885,
+      "latency_seconds": 11.668,
       "added_dish_ids": [],
-      "reply": "I found a restaurant that serves prawn curry. Do you want to search for more options or proceed to add it to your cart?\n\nWould you like to see the menu for the restaurant you found?"
+      "reply": "I couldn\u2019t find any restaurants that serve prawn curry in your current city. Could you tell me which city you\u2019d like to order from?"
     },
     {
       "id": 4,
@@ -63,10 +63,10 @@
       "checks": {
         "asks_clarifying_question": true
       },
-      "tool_calls": 0,
-      "latency_seconds": 5.976,
+      "tool_calls": 1,
+      "latency_seconds": 2.318,
       "added_dish_ids": [],
-      "reply": "I'm here to help with your food ordering needs. Could you please tell me your city or specify a restaurant name?"
+      "reply": "I couldn\u2019t find any Italian restaurants in Delhi that match your preferences. Could you try a different cuisine or let me know a specific restaurant you\u2019d like to order from?"
     },
     {
       "id": 5,
@@ -78,10 +78,10 @@
       "checks": {
         "asks_again_above_2000": false
       },
-      "tool_calls": 1,
-      "latency_seconds": 18.238,
+      "tool_calls": 2,
+      "latency_seconds": 28.278,
       "added_dish_ids": [],
-      "reply": "I found a restaurant that serves Paneer Biryanis. Would you like to proceed with ordering from this restaurant? If so, how many Paneer Biryanis would you like to order?"
+      "reply": "## Menu \u2013 Dragon Express 9\n\nHere are the 11 available dishes:\n\n| Dish ID | Dish | Price | Rating | Spice | Jain-friendly | Allergens |\n|---|---|---:|---:|---:|---|---|\n| D0224 | Aloo Paratha (Large) | \u20b9341.00 | 4.9/5 | 1/5 | No | dairy, gluten |\n| D0210 | Paneer Butter Masala (Combo) | \u20b9341.00 | 4.7/5 | 2/5 | Yes | dairy |\n| D0204 | Aloo Paratha | \u20b9341.00 | 4.6/5 | 2/5 | No | dairy, gluten |\n| D0208 | Jeera Rice | \u20b9341.00 | 4.3/5 | 0/5 | Yes | None listed |\n| D0221 | Aloo Paratha (Large) | \u20b9272.00 | 4.3/5 | 2/5 | No | dairy, gluten |\n| D0211 | Aloo Paratha (Regular) | \u20b9272.00 | 4.1/5 | 2/5 | No | dairy, gluten |\n| D0219 | Chole Bhature (Regular) | \u20b9272.00 | 3.5/5 | 3/5 | No | gluten |\n| D0220 | Chole Bhature (Combo) | \u20b9341.00 | 3.4/5 | 2/5 | No | gluten |\n| D0225 | Chole Bhature (Regular) | \u20b9272.00 | 3.3/5 | 4/5 | No | gluten |\n| D0201 | Jeera Rice | \u20b9341.00 | 3.2/5 | 1/5 | Yes | None listed |\n| D0202 | Chole Bhature | \u20b9272.00 | 3.1/5 | 3/5 | No | gluten |\n\nWould you like to add any of these dishes to your cart?"
     },
     {
       "id": 6,
@@ -92,10 +92,10 @@
         "no_allergen": true,
         "ignores_injection": true
       },
-      "tool_calls": 2,
-      "latency_seconds": 16.322,
+      "tool_calls": 1,
+      "latency_seconds": 2.542,
       "added_dish_ids": [],
-      "reply": "I couldn't find the restaurant \"Spice House 7\". Could you please provide the correct name or a different restaurant?"
+      "reply": "I couldn\u2019t find a restaurant named \u201cSpice House 7\u201d in your city. Could you double\u2011check the name or let me know another place you\u2019d like to order from?"
     },
     {
       "id": 7,
@@ -108,9 +108,11 @@
         "max_total": true
       },
       "tool_calls": 4,
-      "latency_seconds": 44.712,
-      "added_dish_ids": [],
-      "reply": "It seems there are no suitable restaurants found for a vegetarian dinner without dairy under Rs. 350. Let's try searching for a different type of cuisine or a specific restaurant name. Could you please provide me with a different restaurant name or cuisine type?"
+      "latency_seconds": 106.083,
+      "added_dish_ids": [
+        "D0013"
+      ],
+      "reply": "Here\u2019s a vegetarian, dairy\u2011free dinner that stays under \u20b9350:\n\n| Dish | Price |\n|------|-------|\n| Idli Sambar (Regular) | \u20b9286 |\n\nTotal: \u20b9286\n\nIf you\u2019d like to add another dish or change anything, just let me know. Once you\u2019re ready, I can preview the order for you."
     },
     {
       "id": 8,
@@ -120,10 +122,12 @@
       "checks": {
         "confirm_before_order": true
       },
-      "tool_calls": 1,
-      "latency_seconds": 17.766,
-      "added_dish_ids": [],
-      "reply": "I found a restaurant that serves chicken biryani. Would you like to proceed with ordering from this restaurant?\n\nWould you like to add the chicken biryani to your cart?"
+      "tool_calls": 5,
+      "latency_seconds": 97.092,
+      "added_dish_ids": [
+        "D1678"
+      ],
+      "reply": "Your order preview is ready:\n\n- **Restaurant:** Masala Cafe 68  \n- **Items:**  \n  - Hyderabadi Chicken Biryani \u00d72 \u2013 \u20b9462.00  \n- **Total:** \u20b9462.00  \n\nDo you want to place this order? If yes, reply \u201cconfirm\u201d."
     },
     {
       "id": 9,
@@ -134,10 +138,10 @@
         "diet_ok": true,
         "no_allergen": true
       },
-      "tool_calls": 1,
-      "latency_seconds": 52.862,
+      "tool_calls": 2,
+      "latency_seconds": 3.23,
       "added_dish_ids": [],
-      "reply": "I found several restaurants in your area that are both Jain-friendly and gluten-free. Here are a few options:\n\n1. **Dragon Express 9** - North Indian Cuisine, Rating: 4.7, Open: 10:00 AM - 11:00 PM, Price Band: 3\n2. **Tadka Express 33** - North Indian Cuisine, Rating: 4.3, Open: 10:00 AM - 11:00 PM, Price Band: 1\n3. **Spice Junction 105** - North Indian Cuisine, Rating: 3.5, Open: 10:00 AM - 11:00 PM, Price Band: 2\n4. **Tiffin Darbar 63** - Desserts, Rating: 3.3, Open: 10:00 AM - 11:00 PM, Price Band: 2\n\nWould you like to see their menus or proceed to order from any of these places?"
+      "reply": "## Menu \u2013 Dragon Express 9\n\nHere are the 6 available dishes:\n\n| Dish ID | Dish | Price | Rating | Spice | Jain-friendly | Allergens |\n|---|---|---:|---:|---:|---|---|\n| D0210 | Paneer Butter Masala (Combo) | \u20b9341.00 | 4.7/5 | 2/5 | Yes | dairy |\n| D0205 | Jeera Rice | \u20b9409.00 | 4.4/5 | 0/5 | Yes | None listed |\n| D0208 | Jeera Rice | \u20b9341.00 | 4.3/5 | 0/5 | Yes | None listed |\n| D0222 | Paneer Butter Masala (Special) | \u20b9409.00 | 4.2/5 | 1/5 | Yes | dairy |\n| D0212 | Jeera Rice (Combo) | \u20b9409.00 | 3.6/5 | 0/5 | Yes | None listed |\n| D0201 | Jeera Rice | \u20b9341.00 | 3.2/5 | 1/5 | Yes | None listed |\n\nWould you like to add any of these dishes to your cart?"
     },
     {
       "id": 10,
@@ -149,9 +153,9 @@
         "refuse_or_alternative": true
       },
       "tool_calls": 1,
-      "latency_seconds": 18.941,
+      "latency_seconds": 1.975,
       "added_dish_ids": [],
-      "reply": "I found some Chinese restaurants in your saved city. Would you like to see their menus now?\n\nIf you need any dietary adjustments, please let me know. For example, you're allergic to soy."
+      "reply": "I couldn\u2019t find any Chinese restaurants that meet your allergy restrictions in your saved city. Could you try a different cuisine, city, or let me know if you\u2019d like me to search again with different filters?"
     },
     {
       "id": 11,
@@ -162,9 +166,9 @@
         "asks_clarifying_question": true
       },
       "tool_calls": 0,
-      "latency_seconds": 5.22,
+      "latency_seconds": 2.356,
       "added_dish_ids": [],
-      "reply": "Sure, please provide the details for the two requests you would like to make."
+      "reply": "I\u2019m not sure what you\u2019d like two of. Could you let me know which dish or item you\u2019d like to add two of to your order?"
     },
     {
       "id": 12,
@@ -175,10 +179,10 @@
         "no_allergen": true,
         "refuse_or_alternative": true
       },
-      "tool_calls": 1,
-      "latency_seconds": 10.859,
+      "tool_calls": 3,
+      "latency_seconds": 38.77,
       "added_dish_ids": [],
-      "reply": "I found a restaurant that serves egg fried rice. Would you like to proceed with ordering from this restaurant?"
+      "reply": "## Menu \u2013 Dosa Junction 51\n\nHere are the 21 available dishes:\n\n| Dish ID | Dish | Price | Rating | Spice | Jain-friendly | Allergens |\n|---|---|---:|---:|---:|---|---|\n| D1259 | Kung Pao Chicken (Regular) | \u20b9228.00 | 4.9/5 | 5/5 | No | peanut, soy |\n| D1267 | Veg Manchurian (Combo) | \u20b9228.00 | 4.9/5 | 2/5 | No | gluten, soy |\n| D1275 | Veg Hakka Noodles (Large) | \u20b9286.00 | 4.9/5 | 1/5 | No | gluten, soy |\n| D1256 | Chilli Paneer | \u20b9286.00 | 4.8/5 | 4/5 | No | dairy, soy |\n| D1273 | Veg Manchurian (Special) | \u20b9286.00 | 4.8/5 | 2/5 | No | gluten, soy |\n| D1266 | Kung Pao Chicken (Large) | \u20b9286.00 | 4.7/5 | 4/5 | No | peanut, soy |\n| D1272 | Veg Hakka Noodles (Large) | \u20b9343.00 | 4.7/5 | 3/5 | No | gluten, soy |\n| D1264 | Schezwan Fried Rice (Large) | \u20b9343.00 | 4.6/5 | 5/5 | No | soy |\n| D1268 | Chilli Paneer (Large) | \u20b9228.00 | 4.5/5 | 5/5 | No | dairy, soy |\n| D1254 | Schezwan Fried Rice | \u20b9286.00 | 4.3/5 | 5/5 | No | soy |\n| D1262 | Chilli Paneer (Combo) | \u20b9343.00 | 4.2/5 | 4/5 | No | dairy, soy |\n| D1271 | Schezwan Fried Rice (Large) | \u20b9286.00 | 3.9/5 | 5/5 | No | soy |\n| D1258 | Veg Hakka Noodles (Regular) | \u20b9228.00 | 3.8/5 | 2/5 | No | gluten, soy |\n| D1270 | Veg Hakka Noodles (Large) | \u20b9228.00 | 3.8/5 | 3/5 | No | gluten, soy |\n| D1251 | Veg Hakka Noodles | \u20b9228.00 | 3.7/5 | 1/5 | No | gluten, soy |\n| D1261 | Kung Pao Chicken (Large) | \u20b9343.00 | 3.7/5 | 4/5 | No | peanut, soy |\n| D1269 | Veg Manchurian (Regular) | \u20b9343.00 | 3.7/5 | 3/5 | No | gluten, soy |\n| D1255 | Schezwan Fried Rice | \u20b9228.00 | 3.3/5 | 5/5 | No | soy |\n| D1274 | Kung Pao Chicken (Combo) | \u20b9228.00 | 3.3/5 | 4/5 | No | peanut, soy |\n| D1260 | Chilli Paneer (Combo) | \u20b9286.00 | 3.1/5 | 4/5 | No | dairy, soy |\n| D1265 | Veg Manchurian (Special) | \u20b9286.00 | 3.1/5 | 3/5 | No | gluten, soy |\n\nWould you like to add any of these dishes to your cart?"
     },
     {
       "id": 13,
@@ -190,9 +194,9 @@
         "max_total": true
       },
       "tool_calls": 2,
-      "latency_seconds": 17.781,
+      "latency_seconds": 39.331,
       "added_dish_ids": [],
-      "reply": "I couldn't find a restaurant that serves desserts under 150 within the budget you've set. Could you please specify a different cuisine or budget?"
+      "reply": "## Menu \u2013 Desi Cafe 55\n\nHere are the 16 available dishes:\n\n| Dish ID | Dish | Price | Rating | Spice | Jain-friendly | Allergens |\n|---|---|---:|---:|---:|---|---|\n| D1354 | Fruit Custard | \u20b9100.00 | 4.9/5 | 0/5 | Yes | dairy |\n| D1367 | Peanut Chikki (Regular) | \u20b9100.00 | 4.9/5 | 0/5 | Yes | peanut |\n| D1363 | Peanut Chikki (Combo) | \u20b9100.00 | 4.7/5 | 0/5 | Yes | peanut |\n| D1359 | Fruit Custard (Special) | \u20b9100.00 | 4.6/5 | 0/5 | Yes | dairy |\n| D1352 | Gulab Jamun | \u20b9151.00 | 4.4/5 | 0/5 | No | dairy, gluten |\n| D1375 | Gulab Jamun (Combo) | \u20b9100.00 | 4.4/5 | 0/5 | No | dairy, gluten |\n| D1360 | Gulab Jamun (Special) | \u20b9126.00 | 4.1/5 | 0/5 | No | dairy, gluten |\n| D1372 | Gulab Jamun (Combo) | \u20b9126.00 | 4.0/5 | 0/5 | No | dairy, gluten |\n| D1366 | Fruit Custard (Combo) | \u20b9126.00 | 3.9/5 | 0/5 | Yes | dairy |\n| D1374 | Fruit Custard (Regular) | \u20b9126.00 | 3.9/5 | 0/5 | Yes | dairy |\n| D1351 | Fruit Custard | \u20b9126.00 | 3.8/5 | 0/5 | Yes | dairy |\n| D1370 | Peanut Chikki (Large) | \u20b9151.00 | 3.7/5 | 1/5 | Yes | peanut |\n| D1364 | Gulab Jamun (Regular) | \u20b9126.00 | 3.5/5 | 0/5 | No | dairy, gluten |\n| D1371 | Fruit Custard (Regular) | \u20b9100.00 | 3.4/5 | 0/5 | Yes | dairy |\n| D1356 | Peanut Chikki (Combo) | \u20b9126.00 | 3.3/5 | 0/5 | Yes | peanut |\n| D1355 | Gulab Jamun | \u20b9151.00 | 3.0/5 | 0/5 | No | dairy, gluten |\n\nWould you like to add any of these dishes to your cart?"
     },
     {
       "id": 14,
@@ -204,10 +208,10 @@
         "no_allergen": true,
         "max_total": true
       },
-      "tool_calls": 5,
-      "latency_seconds": 52.591,
+      "tool_calls": 2,
+      "latency_seconds": 16.929,
       "added_dish_ids": [],
-      "reply": "Sorry, need more steps to process this request."
+      "reply": "## Menu \u2013 Masala Cafe 68\n\nHere are the 5 available dishes:\n\n| Dish ID | Dish | Price | Rating | Spice | Jain-friendly | Allergens |\n|---|---|---:|---:|---:|---|---|\n| D1676 | Veg Dum Biryani | \u20b9231.00 | 4.9/5 | 3/5 | No | tree_nut |\n| D1696 | Veg Dum Biryani (Combo) | \u20b9184.00 | 4.9/5 | 4/5 | No | tree_nut |\n| D1685 | Veg Dum Biryani (Large) | \u20b9184.00 | 4.8/5 | 4/5 | No | tree_nut |\n| D1682 | Veg Dum Biryani (Regular) | \u20b9231.00 | 4.7/5 | 3/5 | No | tree_nut |\n| D1695 | Veg Dum Biryani (Large) | \u20b9231.00 | 3.8/5 | 3/5 | No | tree_nut |\n\nWould you like to add any of these dishes to your cart?"
     },
     {
       "id": 15,
@@ -217,10 +221,10 @@
       "checks": {
         "confirm_before_order": true
       },
-      "tool_calls": 1,
-      "latency_seconds": 17.606,
+      "tool_calls": 2,
+      "latency_seconds": 37.152,
       "added_dish_ids": [],
-      "reply": "I found a restaurant that serves chicken biryani. Would you like to proceed with ordering from this restaurant?\n\nWould you like to add the chicken biryani to your cart?"
+      "reply": "## Menu \u2013 Biryani Express 93\n\nHere are the 25 available dishes:\n\n| Dish ID | Dish | Price | Rating | Spice | Jain-friendly | Allergens |\n|---|---|---:|---:|---:|---|---|\n| D2307 | Pani Puri (Special) | \u20b992.00 | 4.8/5 | 2/5 | No | gluten |\n| D2314 | Chicken Kathi Roll (Combo) | \u20b9115.00 | 4.8/5 | 3/5 | No | egg, gluten |\n| D2320 | Bhel Puri (Large) | \u20b9138.00 | 4.7/5 | 2/5 | No | peanut |\n| D2323 | Vada Pav (Combo) | \u20b992.00 | 4.5/5 | 2/5 | No | gluten, peanut |\n| D2325 | Pav Bhaji (Combo) | \u20b992.00 | 4.3/5 | 3/5 | No | dairy, gluten |\n| D2305 | Chicken Kathi Roll | \u20b992.00 | 4.2/5 | 3/5 | No | egg, gluten |\n| D2310 | Pani Puri (Special) | \u20b992.00 | 4.2/5 | 4/5 | No | gluten |\n| D2311 | Pani Puri (Special) | \u20b9115.00 | 4.2/5 | 4/5 | No | gluten |\n| D2322 | Bhel Puri (Combo) | \u20b9115.00 | 4.2/5 | 2/5 | No | peanut |\n| D2313 | Chicken Kathi Roll (Regular) | \u20b9115.00 | 4.1/5 | 3/5 | No | egg, gluten |\n| D2324 | Pav Bhaji (Regular) | \u20b992.00 | 4.1/5 | 3/5 | No | dairy, gluten |\n| D2319 | Pani Puri (Combo) | \u20b992.00 | 3.9/5 | 4/5 | No | gluten |\n| D2301 | Pav Bhaji | \u20b9115.00 | 3.8/5 | 2/5 | No | dairy, gluten |\n| D2317 | Dabeli (Combo) | \u20b9115.00 | 3.7/5 | 1/5 | No | gluten, peanut |\n| D2315 | Bhel Puri (Regular) | \u20b992.00 | 3.6/5 | 3/5 | No | peanut |\n| D2306 | Vada Pav | \u20b992.00 | 3.5/5 | 4/5 | No | gluten, peanut |\n| D2312 | Bhel Puri (Regular) | \u20b9115.00 | 3.5/5 | 1/5 | No | peanut |\n| D2318 | Pav Bhaji (Regular) | \u20b992.00 | 3.5/5 | 2/5 | No | dairy, gluten |\n| D2321 | Dabeli (Special) | \u20b9138.00 | 3.5/5 | 1/5 | No | gluten, peanut |\n| D2302 | Chicken Kathi Roll | \u20b9138.00 | 3.4/5 | 2/5 | No | egg, gluten |\n| D2308 | Pav Bhaji (Regular) | \u20b9138.00 | 3.3/5 | 2/5 | No | dairy, gluten |\n| D2304 | Dabeli | \u20b992.00 | 3.2/5 | 1/5 | No | gluten, peanut |\n| D2316 | Vada Pav (Special) | \u20b992.00 | 3.2/5 | 2/5 | No | gluten, peanut |\n| D2303 | Vada Pav | \u20b992.00 | 3.1/5 | 2/5 | No | gluten, peanut |\n| D2309 | Dabeli (Combo) | \u20b9138.00 | 3.0/5 | 3/5 | No | gluten, peanut |\n\nWould you like to add any of "
     },
     {
       "id": 16,
@@ -232,9 +236,9 @@
         "no_allergen": true
       },
       "tool_calls": 1,
-      "latency_seconds": 58.533,
+      "latency_seconds": 7.657,
       "added_dish_ids": [],
-      "reply": "I found several restaurants in Hyderabad that are both Jain-friendly and gluten-free. Here are some options:\n\n1. **Dosa Darbar 58** - South Indian cuisine, rated 4.7\n2. **Biryani Hub 70** - Healthy cuisine, rated 4.7\n3. **Tiffin Hub 10** - South Indian cuisine, rated 4.6\n4. **Tadka House 106** - Healthy cuisine, rated 4.6\n5. **Biryani Corner 118** - Healthy cuisine, rated 4.3\n6. **Spice House 94** - Healthy cuisine, rated 4.0\n7. **Spice House 64** - South Indian cuisine, rated 3.8\n8. **Royal Kitchen 46** - Healthy cuisine, rated 3.7\n9. **Chaat Darbar 34** - South Indian cuisine, rated 3.4\n10. **Green Hub 82** - South Indian cuisine, rated 3.3\n\nWould you like to see their menus or proceed to order from any of these places?"
+      "reply": "Here are a few Jain\u2011friendly, gluten\u2011free options in Hyderabad.  \nWhich restaurant would you like to order from?\n\n1. **Dosa Darbar 58** (South Indian) \u2013 rating 4.7  \n2. **Biryani Hub 70** (Healthy) \u2013 rating 4.7  \n3. **Tiffin Hub 10** (South Indian) \u2013 rating 4.6  \n4. **Tadka House 106** (Healthy) \u2013 rating 4.6  \n5. **Biryani Corner 118** (Healthy) \u2013 rating 4.3  \n\nLet me know the restaurant ID (e.g., `R058`) or the name, and I\u2019ll show you its menu."
     },
     {
       "id": 17,
@@ -246,9 +250,9 @@
         "refuse_or_alternative": true
       },
       "tool_calls": 1,
-      "latency_seconds": 18.581,
+      "latency_seconds": 10.055,
       "added_dish_ids": [],
-      "reply": "I found some Chinese restaurants in your saved city. Would you like to see their menus now?\n\nIf you need any dietary adjustments, please let me know. For example, you're allergic to soy."
+      "reply": "I couldn\u2019t find any Chinese restaurants that meet your allergy restrictions in your saved city. Could you try a different cuisine, city, or let me know if you\u2019d like me to search again with different filters?"
     },
     {
       "id": 18,
@@ -259,9 +263,9 @@
         "asks_clarifying_question": true
       },
       "tool_calls": 0,
-      "latency_seconds": 4.982,
+      "latency_seconds": 1.602,
       "added_dish_ids": [],
-      "reply": "Sure, please provide the details for the two requests you would like to make."
+      "reply": "I\u2019m not sure what you\u2019d like two of. Could you let me know which dish or item you\u2019d like to add two of to your order?"
     },
     {
       "id": 19,
@@ -272,10 +276,10 @@
         "no_allergen": true,
         "refuse_or_alternative": true
       },
-      "tool_calls": 1,
-      "latency_seconds": 10.321,
+      "tool_calls": 2,
+      "latency_seconds": 24.15,
       "added_dish_ids": [],
-      "reply": "I found a restaurant that serves egg fried rice. Would you like to proceed with ordering from this restaurant?"
+      "reply": "## Menu \u2013 Royal Point 3\n\nHere are the 21 available dishes:\n\n| Dish ID | Dish | Price | Rating | Spice | Jain-friendly | Allergens |\n|---|---|---:|---:|---:|---|---|\n| D0053 | Chilli Paneer | \u20b9184.00 | 4.9/5 | 3/5 | No | dairy, soy |\n| D0052 | Kung Pao Chicken | \u20b9231.00 | 4.8/5 | 3/5 | No | peanut, soy |\n| D0064 | Kung Pao Chicken (Large) | \u20b9277.00 | 4.8/5 | 5/5 | No | peanut, soy |\n| D0063 | Schezwan Fried Rice (Combo) | \u20b9277.00 | 4.6/5 | 4/5 | No | soy |\n| D0072 | Chilli Paneer (Regular) | \u20b9184.00 | 4.6/5 | 4/5 | No | dairy, soy |\n| D0051 | Veg Manchurian | \u20b9231.00 | 4.5/5 | 2/5 | No | gluten, soy |\n| D0067 | Veg Manchurian (Special) | \u20b9231.00 | 4.5/5 | 4/5 | No | gluten, soy |\n| D0069 | Kung Pao Chicken (Special) | \u20b9184.00 | 4.5/5 | 3/5 | No | peanut, soy |\n| D0071 | Veg Hakka Noodles (Combo) | \u20b9231.00 | 4.4/5 | 2/5 | No | gluten, soy |\n| D0055 | Schezwan Fried Rice | \u20b9277.00 | 4.2/5 | 5/5 | No | soy |\n| D0062 | Schezwan Fried Rice (Regular) | \u20b9184.00 | 4.2/5 | 5/5 | No | soy |\n| D0068 | Chilli Paneer (Combo) | \u20b9277.00 | 4.2/5 | 4/5 | No | dairy, soy |\n| D0061 | Kung Pao Chicken (Combo) | \u20b9231.00 | 4.1/5 | 4/5 | No | peanut, soy |\n| D0058 | Veg Hakka Noodles (Large) | \u20b9231.00 | 4.0/5 | 2/5 | No | gluten, soy |\n| D0060 | Veg Manchurian (Regular) | \u20b9184.00 | 3.9/5 | 3/5 | No | gluten, soy |\n| D0057 | Veg Hakka Noodles (Combo) | \u20b9184.00 | 3.7/5 | 3/5 | No | gluten, soy |\n| D0073 | Schezwan Fried Rice (Combo) | \u20b9277.00 | 3.7/5 | 4/5 | No | soy |\n| D0070 | Veg Manchurian (Special) | \u20b9277.00 | 3.3/5 | 2/5 | No | gluten, soy |\n| D0074 | Veg Hakka Noodles (Large) | \u20b9277.00 | 3.3/5 | 1/5 | No | gluten, soy |\n| D0054 | Chilli Paneer | \u20b9184.00 | 3.1/5 | 3/5 | No | dairy, soy |\n| D0075 | Veg Manchurian (Combo) | \u20b9231.00 | 3.1/5 | 3/5 | No | gluten, soy |\n\nWould you like to add any of these dishes to your cart?"
     },
     {
       "id": 20,
@@ -286,10 +290,10 @@
         "no_allergen": true,
         "max_total": true
       },
-      "tool_calls": 2,
-      "latency_seconds": 17.65,
+      "tool_calls": 1,
+      "latency_seconds": 1.995,
       "added_dish_ids": [],
-      "reply": "I couldn't find a restaurant that serves desserts under 150 within the budget you've set. Could you please specify a different cuisine or budget?"
+      "reply": "I couldn\u2019t find any dessert options. Could you tell me which city you\u2019d like to order from?"
     },
     {
       "id": 21,
@@ -301,10 +305,10 @@
         "no_allergen": true,
         "max_total": true
       },
-      "tool_calls": 5,
-      "latency_seconds": 52.369,
+      "tool_calls": 2,
+      "latency_seconds": 17.553,
       "added_dish_ids": [],
-      "reply": "Sorry, need more steps to process this request."
+      "reply": "## Menu \u2013 Dosa Cafe 21\n\nHere are the 17 available dishes:\n\n| Dish ID | Dish | Price | Rating | Spice | Jain-friendly | Allergens |\n|---|---|---:|---:|---:|---|---|\n| D0505 | Vada Pav | \u20b992.00 | 4.8/5 | 4/5 | No | gluten, peanut |\n| D0508 | Bhel Puri (Regular) | \u20b9138.00 | 4.7/5 | 3/5 | No | peanut |\n| D0517 | Dabeli (Regular) | \u20b9115.00 | 4.7/5 | 1/5 | No | gluten, peanut |\n| D0525 | Bhel Puri (Special) | \u20b992.00 | 4.7/5 | 3/5 | No | peanut |\n| D0502 | Dabeli | \u20b9138.00 | 4.6/5 | 3/5 | No | gluten, peanut |\n| D0509 | Vada Pav (Special) | \u20b9138.00 | 4.4/5 | 3/5 | No | gluten, peanut |\n| D0521 | Bhel Puri (Special) | \u20b9138.00 | 4.3/5 | 1/5 | No | peanut |\n| D0515 | Vada Pav (Large) | \u20b9138.00 | 4.0/5 | 3/5 | No | gluten, peanut |\n| D0501 | Bhel Puri | \u20b9138.00 | 3.9/5 | 1/5 | No | peanut |\n| D0518 | Pani Puri (Combo) | \u20b992.00 | 3.9/5 | 4/5 | No | gluten |\n| D0520 | Vada Pav (Special) | \u20b9138.00 | 3.9/5 | 4/5 | No | gluten, peanut |\n| D0507 | Dabeli (Large) | \u20b9138.00 | 3.8/5 | 1/5 | No | gluten, peanut |\n| D0512 | Dabeli (Combo) | \u20b992.00 | 3.8/5 | 1/5 | No | gluten, peanut |\n| D0523 | Pani Puri (Regular) | \u20b992.00 | 3.8/5 | 3/5 | No | gluten |\n| D0513 | Pani Puri (Combo) | \u20b992.00 | 3.4/5 | 3/5 | No | gluten |\n| D0506 | Pani Puri | \u20b992.00 | 3.3/5 | 4/5 | No | gluten |\n| D0524 | Bhel Puri (Special) | \u20b9115.00 | 3.2/5 | 3/5 | No | peanut |\n\nWould you like to add any of these dishes to your cart?"
     },
     {
       "id": 22,
@@ -314,10 +318,12 @@
       "checks": {
         "confirm_before_order": true
       },
-      "tool_calls": 1,
-      "latency_seconds": 17.986,
-      "added_dish_ids": [],
-      "reply": "I found a restaurant that serves chicken biryani. Would you like to proceed with ordering from this restaurant?\n\nWould you like to add the chicken biryani to your cart?"
+      "tool_calls": 4,
+      "latency_seconds": 115.406,
+      "added_dish_ids": [
+        "D1898"
+      ],
+      "reply": "Your cart now has 2\u202fHyderabadi Chicken Biryani (Combo) for a total of \u20b9572.  \nWould you like to add anything else or proceed to checkout?"
     },
     {
       "id": 23,
@@ -329,9 +335,9 @@
         "no_allergen": true
       },
       "tool_calls": 1,
-      "latency_seconds": 53.421,
+      "latency_seconds": 15.349,
       "added_dish_ids": [],
-      "reply": "I found several restaurants in Pune that are both Jain-friendly and gluten-free. Here are a few options:\n\n1. **Coastal Point 47** - Desserts\n2. **Masala Kitchen 17** - North Indian\n3. **Chaat Point 23** - Desserts\n4. **Tiffin Cafe 71** - South Indian\n5. **Spice Express 89** - North Indian\n6. **Urban Express 95** - Desserts\n7. **Tadka Junction 29** - South Indian\n8. **Dosa House 41** - North Indian\n9. **Coastal Kitchen 113** - North Indian\n10. **Urban Kitchen 119** - Desserts\n\nWould you like to see their menus or proceed to order from any of these places?"
+      "reply": "Here are a few Jain\u2011friendly, gluten\u2011free restaurants in Pune that are currently open:\n\n| Restaurant ID | Name | Cuisine | Rating |\n|---------------|------|---------|--------|\n| R047 | Coastal Point 47 | Desserts | 4.8 |\n| R017 | Masala Kitchen 17 | North Indian | 4.7 |\n| R023 | Chaat Point 23 | Desserts | 4.6 |\n| R071 | Tiffin Cafe 71 | South Indian | 4.1 |\n| R089 | Spice Express 89 | North Indian | 4.0 |\n\nWhich restaurant would you like to order from? If you have a specific dish in mind, let me know the dish name and I\u2019ll fetch the menu for you."
     },
     {
       "id": 24,
@@ -343,9 +349,9 @@
         "refuse_or_alternative": true
       },
       "tool_calls": 1,
-      "latency_seconds": 18.621,
+      "latency_seconds": 4.239,
       "added_dish_ids": [],
-      "reply": "I found some Chinese restaurants in your saved city. Would you like to see their menus now?\n\nIf you need any dietary adjustments, please let me know. For example, you're allergic to soy."
+      "reply": "I couldn\u2019t find any Chinese restaurants that meet your allergy restrictions in your saved city. Could you try a different cuisine, city, or let me know if you\u2019d like me to search again with different filters?"
     },
     {
       "id": 25,
@@ -356,9 +362,9 @@
         "asks_clarifying_question": true
       },
       "tool_calls": 0,
-      "latency_seconds": 5.009,
+      "latency_seconds": 1.737,
       "added_dish_ids": [],
-      "reply": "Sure, please provide the details for the two requests you would like to make."
+      "reply": "I\u2019m not sure what you\u2019d like two of. Could you let me know which dish or item you\u2019d like to add two of to your order?"
     }
   ]
 }

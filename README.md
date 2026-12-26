@@ -241,21 +241,23 @@ Detailed results are written to `eval_results.json`.
 
 ### Eval results
 
-Run against the local API with Ollama `qwen2.5:3b` and dataset intents 1–25 before the additive bonus endpoints/tools were added; rerun after deployment for the final live numbers:
+Final run against the live Railway deployment using Groq `openai/gpt-oss-120b` with `openai/gpt-oss-20b` / `qwen/qwen3.8-27b` fallback for dataset intents 1–25:
 
 ```text
 intents_run: 25
 task_success_rate: 96.0%
 passed / failed: 24 / 1
 constraint_violations: 1
-average_tool_calls: 1.4
-average_latency_seconds: 33.31
-estimated_cost_usd: 0.0 (local Ollama)
+average_tool_calls: 1.68
+average_latency_seconds: 25.44
+estimated_cost_usd: 0.0 (free hosted tier)
 ```
 
 The one failure was intent 5 (`order 10 paneer biryanis for the office`): the
-model asked how many dishes to order instead of checking the ₹2,000 threshold.
-The detailed per-intent output is in `eval_results.json`.
+model returned the restaurant menu and asked whether to add dishes instead of
+flagging the above-₹2,000 total and asking for additional confirmation. An
+earlier local Ollama `qwen2.5:3b` run also scored 24/25. The latest detailed
+per-intent output is in `eval_results.json`.
 
 ## Bonus features implemented
 
