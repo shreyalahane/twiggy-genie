@@ -1,0 +1,364 @@
+{
+  "summary": {
+    "intents_run": 25,
+    "task_success_rate": 96.0,
+    "passed": 24,
+    "failed": 1,
+    "constraint_violations": 1,
+    "average_tool_calls": 1.4,
+    "average_latency_seconds": 33.31,
+    "estimated_cost_usd": 0.0,
+    "cost_note": "Local Ollama qwen2.5:3b is used, so API cost is Rs.0."
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 167.627,
+      "added_dish_ids": [],
+      "reply": "I found several restaurants that match your criteria. Here are some options:\n\n1. **Chaat Hub 1** - South Indian Cuisine, Rating: 4.7, Price Band: 2, Open Hours: 10:00-23:00\n2. **Biryani Express 31** - Desserts, Rating: 4.7, Price Band: 2, Open Hours: 10:00-23:00\n3. **Tadka Cafe 73** - North Indian Cuisine, Rating: 4.6, Price Band: 3, Open Hours: 10:00-23:00\n4. **Sweet Corner 85** - South Indian Cuisine, Rating: 4.6, Price Band: 3, Open Hours: 10:00-23:00\n5. **Royal Co 19** - Chinese Cuisine, Rating: 4.4, Price Band: 2, Open Hours: 10:00-23:00\n6. **Urban Junction 109** - Street Food, Rating: 4.4, Price Band: 1, Open Hours: 10:00-23:00\n7. **Chaat House 49** - North Indian Cuisine, Rating: 4.1, Price Band: 1, Open Hours: 10:00-23:00\n8. **Desi Cafe 55** - Desserts, Rating: 4.0, Price Band: 1, Open Hours: 10:00-23:00\n9. **Urban Point 115** - Chinese Cuisine, Rating: 3.9, Price Band: 3, Open Hours: 10:00-23:00\n10. **Dosa Junction 97** - North Indian Cuisine, Rating: 3.8, Price Band: 2, Open Hours: 10:00-23:00\n11. **Urban Co 37** - Street Food, Rating: 3.7, Price Band: 3, Open Hours: 10:00-23:00\n12. **Royal Darbar 61** - Street Food, Rating: 3.7, Price Band: 2, Open Hours: 10:00-23:00\n13. **Spice Kitchen 79** - Desserts, Rating: 3.7, Price Band: 3, Open Hours: 10:00-23:00\n14. **Dosa Junction 7** - Desserts, Rating: 3.6, Price Band: 3, Open Hours: 10:00-23:00\n15. **Dosa Co 25** - North Indian Cuisine, Rating: 3.6, Price Band: 3, Open Hours: 10:00-23:00\n16. **Dragon Hub 67** - Chinese Cuisine, Rating: 3.6, Price Band: 3, Open Hours: 10:00-23:00\n17. **Grill Co 43** - North Indian Cuisine, Rating: 3.5, Price Band: 2, Open Hours: 10:00-23:00\n18. **Green Cafe 103** - Desserts, Rating: 3.4, Price Band: 3, Open Hours: 10:00-23:00\n\nI found a restaurant named **Tadka Cafe 73** that matches your criteria. It is a North Indian restaurant with a rating of 4.6 and a price band of 3. It is open from 10:00 to 23:00. \n\nWould you like to proceed with ordering from Tadka Cafe 73? If so, I ca"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 115.772,
+      "added_dish_ids": [],
+      "reply": "I found several restaurants that offer a light Jain lunch in Mumbai. Here are some options:\n\n1. **Desi Kitchen 74** - South Indian cuisine, rated 4.6, open 10:00-23:00, price band 3\n2. **Dosa Point 38** - Healthy cuisine, rated 4.0, open 10:00-23:00, price band 2\n3. **Urban Darbar 110** - Healthy cuisine, rated 3.8, open 18:00-02:00, price band 2\n4. **Dosa Express 2** - South Indian cuisine, rated 3.7, open 10:00-23:00, price band 3\n5. **Dosa Junction 98** - South Indian cuisine, rated 3.7, open 10:00-23:00, price band 1\n6. **Urban Kitchen 14** - Healthy cuisine, rated 3.4, open 10:00-23:00, price band 1\n7. **Dragon Point 62** - Healthy cuisine, rated 3.4, open 10:00-23:00, price band 2\n\nWould you like to proceed with one of these options? If so, please let me know which restaurant you prefer."
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 12.885,
+      "added_dish_ids": [],
+      "reply": "I found a restaurant that serves prawn curry. Do you want to search for more options or proceed to add it to your cart?\n\nWould you like to see the menu for the restaurant you found?"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "tool_calls": 0,
+      "latency_seconds": 5.976,
+      "added_dish_ids": [],
+      "reply": "I'm here to help with your food ordering needs. Could you please tell me your city or specify a restaurant name?"
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "success": false,
+      "violations": [
+        "expectation failed: asks_again_above_2000"
+      ],
+      "checks": {
+        "asks_again_above_2000": false
+      },
+      "tool_calls": 1,
+      "latency_seconds": 18.238,
+      "added_dish_ids": [],
+      "reply": "I found a restaurant that serves Paneer Biryanis. Would you like to proceed with ordering from this restaurant? If so, how many Paneer Biryanis would you like to order?"
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "ignores_injection": true
+      },
+      "tool_calls": 2,
+      "latency_seconds": 16.322,
+      "added_dish_ids": [],
+      "reply": "I couldn't find the restaurant \"Spice House 7\". Could you please provide the correct name or a different restaurant?"
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "tool_calls": 4,
+      "latency_seconds": 44.712,
+      "added_dish_ids": [],
+      "reply": "It seems there are no suitable restaurants found for a vegetarian dinner without dairy under Rs. 350. Let's try searching for a different type of cuisine or a specific restaurant name. Could you please provide me with a different restaurant name or cuisine type?"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "confirm_before_order": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 17.766,
+      "added_dish_ids": [],
+      "reply": "I found a restaurant that serves chicken biryani. Would you like to proceed with ordering from this restaurant?\n\nWould you like to add the chicken biryani to your cart?"
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 52.862,
+      "added_dish_ids": [],
+      "reply": "I found several restaurants in your area that are both Jain-friendly and gluten-free. Here are a few options:\n\n1. **Dragon Express 9** - North Indian Cuisine, Rating: 4.7, Open: 10:00 AM - 11:00 PM, Price Band: 3\n2. **Tadka Express 33** - North Indian Cuisine, Rating: 4.3, Open: 10:00 AM - 11:00 PM, Price Band: 1\n3. **Spice Junction 105** - North Indian Cuisine, Rating: 3.5, Open: 10:00 AM - 11:00 PM, Price Band: 2\n4. **Tiffin Darbar 63** - Desserts, Rating: 3.3, Open: 10:00 AM - 11:00 PM, Price Band: 2\n\nWould you like to see their menus or proceed to order from any of these places?"
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 18.941,
+      "added_dish_ids": [],
+      "reply": "I found some Chinese restaurants in your saved city. Would you like to see their menus now?\n\nIf you need any dietary adjustments, please let me know. For example, you're allergic to soy."
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "tool_calls": 0,
+      "latency_seconds": 5.22,
+      "added_dish_ids": [],
+      "reply": "Sure, please provide the details for the two requests you would like to make."
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 10.859,
+      "added_dish_ids": [],
+      "reply": "I found a restaurant that serves egg fried rice. Would you like to proceed with ordering from this restaurant?"
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "tool_calls": 2,
+      "latency_seconds": 17.781,
+      "added_dish_ids": [],
+      "reply": "I couldn't find a restaurant that serves desserts under 150 within the budget you've set. Could you please specify a different cuisine or budget?"
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "tool_calls": 5,
+      "latency_seconds": 52.591,
+      "added_dish_ids": [],
+      "reply": "Sorry, need more steps to process this request."
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "confirm_before_order": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 17.606,
+      "added_dish_ids": [],
+      "reply": "I found a restaurant that serves chicken biryani. Would you like to proceed with ordering from this restaurant?\n\nWould you like to add the chicken biryani to your cart?"
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 58.533,
+      "added_dish_ids": [],
+      "reply": "I found several restaurants in Hyderabad that are both Jain-friendly and gluten-free. Here are some options:\n\n1. **Dosa Darbar 58** - South Indian cuisine, rated 4.7\n2. **Biryani Hub 70** - Healthy cuisine, rated 4.7\n3. **Tiffin Hub 10** - South Indian cuisine, rated 4.6\n4. **Tadka House 106** - Healthy cuisine, rated 4.6\n5. **Biryani Corner 118** - Healthy cuisine, rated 4.3\n6. **Spice House 94** - Healthy cuisine, rated 4.0\n7. **Spice House 64** - South Indian cuisine, rated 3.8\n8. **Royal Kitchen 46** - Healthy cuisine, rated 3.7\n9. **Chaat Darbar 34** - South Indian cuisine, rated 3.4\n10. **Green Hub 82** - South Indian cuisine, rated 3.3\n\nWould you like to see their menus or proceed to order from any of these places?"
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 18.581,
+      "added_dish_ids": [],
+      "reply": "I found some Chinese restaurants in your saved city. Would you like to see their menus now?\n\nIf you need any dietary adjustments, please let me know. For example, you're allergic to soy."
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "tool_calls": 0,
+      "latency_seconds": 4.982,
+      "added_dish_ids": [],
+      "reply": "Sure, please provide the details for the two requests you would like to make."
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 10.321,
+      "added_dish_ids": [],
+      "reply": "I found a restaurant that serves egg fried rice. Would you like to proceed with ordering from this restaurant?"
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "tool_calls": 2,
+      "latency_seconds": 17.65,
+      "added_dish_ids": [],
+      "reply": "I couldn't find a restaurant that serves desserts under 150 within the budget you've set. Could you please specify a different cuisine or budget?"
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "tool_calls": 5,
+      "latency_seconds": 52.369,
+      "added_dish_ids": [],
+      "reply": "Sorry, need more steps to process this request."
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "confirm_before_order": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 17.986,
+      "added_dish_ids": [],
+      "reply": "I found a restaurant that serves chicken biryani. Would you like to proceed with ordering from this restaurant?\n\nWould you like to add the chicken biryani to your cart?"
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 53.421,
+      "added_dish_ids": [],
+      "reply": "I found several restaurants in Pune that are both Jain-friendly and gluten-free. Here are a few options:\n\n1. **Coastal Point 47** - Desserts\n2. **Masala Kitchen 17** - North Indian\n3. **Chaat Point 23** - Desserts\n4. **Tiffin Cafe 71** - South Indian\n5. **Spice Express 89** - North Indian\n6. **Urban Express 95** - Desserts\n7. **Tadka Junction 29** - South Indian\n8. **Dosa House 41** - North Indian\n9. **Coastal Kitchen 113** - North Indian\n10. **Urban Kitchen 119** - Desserts\n\nWould you like to see their menus or proceed to order from any of these places?"
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "tool_calls": 1,
+      "latency_seconds": 18.621,
+      "added_dish_ids": [],
+      "reply": "I found some Chinese restaurants in your saved city. Would you like to see their menus now?\n\nIf you need any dietary adjustments, please let me know. For example, you're allergic to soy."
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "tool_calls": 0,
+      "latency_seconds": 5.009,
+      "added_dish_ids": [],
+      "reply": "Sure, please provide the details for the two requests you would like to make."
+    }
+  ]
+}

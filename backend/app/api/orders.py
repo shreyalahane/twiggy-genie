@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 import json
 import math
@@ -6,10 +7,13 @@ from datetime import datetime, timedelta
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import StreamingResponse
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from app.database.connection import SessionLocal
 from app.database.dependencies import get_db, get_current_user
+from app.mcp.tools.cart import validate_cart_dietary_safety
 from app.schemas.order import OrderPreviewResponse, PlaceOrderRequest
 from app.services.order_simulator import advance_order_statuses
 
@@ -111,6 +115,11 @@ def preview_order(
         if not items:
             raise HTTPException(400, "Your cart is empty")
 
+        # Recheck dietary and allergen safety against the current profile.
+        try:
+            validate_cart_dietary_safety(db, user_id, cart["cart_id"])
+        except ValueError as error:
+            raise HTTPException(400, str(error))
 
         # Create a fingerprint of the cart and delivery address.
         cart_snapshot = create_cart_snapshot(
@@ -294,6 +303,12 @@ def place_order(
         if not items:
             raise HTTPException(400, "Your cart is empty")
 
+        # Recheck dietary and allergen safety before placing the order.
+        try:
+            validate_cart_dietary_safety(db, user_id, cart["cart_id"])
+        except ValueError as error:
+            raise HTTPException(400, str(error))
+
         # 6. Compare the current cart with the preview snapshot.
         current_snapshot = create_cart_snapshot(
             cart["cart_id"],
@@ -340,19 +355,14 @@ def place_order(
             distance_km = 5.0
             distance_source = "fallback"
 
-        # Calculate travel time.
+        # Delivery ETA = preparation time + distance-based travel time.
         delivery_speed_kmph = 20
 
         travel_time = math.ceil(
             (distance_km / delivery_speed_kmph) * 60
         )
 
-        # Add preparation time and handling buffer.
-        estimated_delivery = int(prep_time) + travel_time + 5
-        
-
-        # Basic delivery estimate: preparation time + 20 minutes.
-        estimated_delivery = int(prep_time) + 20
+        estimated_delivery = int(prep_time) + travel_time
 
         # 8. Create the order.
         result = db.execute(
@@ -477,6 +487,86 @@ def simulate_order_status(
     return {
         "message": "Order statuses updated successfully"
     }
+
+
+@router.get("/{order_id}/stream")
+async def stream_order_status(
+    order_id: int,
+    db: Session = Depends(get_db),
+    user_id: int = Depends(get_current_user)
+):
+    """Push order status changes as Server-Sent Events."""
+
+    order = db.execute(
+        text("""
+            SELECT order_id
+            FROM orders
+            WHERE order_id = :order_id
+              AND user_id = :user_id
+        """),
+        {"order_id": order_id, "user_id": user_id}
+    ).first()
+
+    if not order:
+        raise HTTPException(404, "Order not found")
+
+    async def event_generator():
+        last_status = None
+
+        for _ in range(180):
+            poll_db = SessionLocal()
+            try:
+                row = poll_db.execute(
+                    text("""
+                        SELECT
+                            order_id,
+                            status,
+                            estimated_delivery_minutes,
+                            updated_at
+                        FROM orders
+                        WHERE order_id = :order_id
+                          AND user_id = :user_id
+                    """),
+                    {"order_id": order_id, "user_id": user_id}
+                ).mappings().first()
+            finally:
+                poll_db.close()
+
+            if not row:
+                yield (
+                    "event: error\n"
+                    'data: {"detail": "Order not found"}\n\n'
+                )
+                break
+
+            status = row["status"]
+
+            if status != last_status:
+                payload = {
+                    "order_id": row["order_id"],
+                    "status": status,
+                    "estimated_delivery_minutes": row["estimated_delivery_minutes"],
+                    "updated_at": str(row["updated_at"]) if row["updated_at"] else None
+                }
+                yield (
+                    "event: status\n"
+                    f"data: {json.dumps(payload)}\n\n"
+                )
+                last_status = status
+
+            if status in ("DELIVERED", "CANCELLED"):
+                break
+
+            await asyncio.sleep(2)
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no"
+        }
+    )
 
 
 @router.get("/{order_id}")

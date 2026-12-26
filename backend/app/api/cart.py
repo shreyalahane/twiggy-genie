@@ -30,10 +30,10 @@ def add_to_cart(
         if not dish:
             raise HTTPException(404, "Dish not found")
 
-        # 2. Check restaurant availability.
+        # 2. Check restaurant availability and delivery city.
         restaurant = db.execute(
             text("""
-                SELECT name, is_open
+                SELECT name, is_open, city
                 FROM restaurants
                 WHERE id = :restaurant_id
             """),
@@ -43,6 +43,32 @@ def add_to_cart(
         if not restaurant or not restaurant["is_open"]:
             raise HTTPException(
                 400, "Restaurant is currently closed"
+            )
+
+        address = db.execute(
+            text("""
+                SELECT city
+                FROM user_addresses
+                WHERE user_id = :user_id
+                  AND is_default = TRUE
+                LIMIT 1
+            """),
+            {"user_id": user_id}
+        ).mappings().first()
+
+        if not address or not address["city"]:
+            raise HTTPException(
+                400, "No default delivery city found"
+            )
+
+        if (
+            str(restaurant["city"]).strip().lower()
+            != str(address["city"]).strip().lower()
+        ):
+            raise HTTPException(
+                400,
+                f"This dish is not available in your delivery city "
+                f"({address['city']})."
             )
 
         # 3. Retrieve the user's food profile.
@@ -58,9 +84,18 @@ def add_to_cart(
         if not profile:
             raise HTTPException(404, "User profile not found")
 
-        # 4. Enforce dietary restrictions.
-        diet = profile["diet"]
-        veg_type = dish["veg_type"]
+        # 4. Enforce the user's saved budget.
+        if (
+            profile["default_budget"] is not None
+            and float(dish["price"]) > float(profile["default_budget"])
+        ):
+            raise HTTPException(
+                400, "This dish exceeds your saved budget"
+            )
+
+        # 5. Enforce dietary restrictions.
+        diet = (profile["diet"] or "").strip().lower()
+        veg_type = (dish["veg_type"] or "").strip().lower()
 
         if diet == "veg" and veg_type != "veg":
             raise HTTPException(
@@ -73,33 +108,49 @@ def add_to_cart(
                     400, "This dish does not match your Jain diet"
                 )
 
-        if diet == "eggetarian" and veg_type == "nonveg":
+        if diet == "eggetarian" and veg_type not in ("veg", "egg"):
             raise HTTPException(
-                400, "Non-vegetarian dishes are not allowed"
+                400, "This dish does not match your eggetarian diet"
+            )
+
+        if diet == "nonveg" and veg_type not in ("veg", "egg", "nonveg"):
+            raise HTTPException(
+                400, "This dish has an unverified dietary classification"
+            )
+
+        if diet not in ("veg", "jain", "eggetarian", "nonveg"):
+            raise HTTPException(
+                400, "Invalid dietary profile. Please update your profile."
             )
 
         # 5. Check the user's allergens.
-        user_allergens = db.execute(
-            text("""
-                SELECT a.allergen_name
-                FROM user_allergens ua
-                JOIN allergens a ON a.id = ua.allergen_id
-                WHERE ua.user_id = :user_id
-            """),
-            {"user_id": user_id}
-        ).scalars().all()
+        user_allergens = {
+            str(a).strip().lower()
+            for a in db.execute(
+                text("""
+                    SELECT a.allergen_name
+                    FROM user_allergens ua
+                    JOIN allergens a ON a.id = ua.allergen_id
+                    WHERE ua.user_id = :user_id
+                """),
+                {"user_id": user_id}
+            ).scalars().all()
+        }
 
-        dish_allergens = db.execute(
-            text("""
-                SELECT a.allergen_name
-                FROM dish_allergens da
-                JOIN allergens a ON a.id = da.allergen_id
-                WHERE da.dish_id = :dish_id
-            """),
-            {"dish_id": request.dish_id}
-        ).scalars().all()
+        dish_allergens = {
+            str(a).strip().lower()
+            for a in db.execute(
+                text("""
+                    SELECT a.allergen_name
+                    FROM dish_allergens da
+                    JOIN allergens a ON a.id = da.allergen_id
+                    WHERE da.dish_id = :dish_id
+                """),
+                {"dish_id": request.dish_id}
+            ).scalars().all()
+        }
 
-        conflicting = set(user_allergens) & set(dish_allergens)
+        conflicting = user_allergens & dish_allergens
 
         if conflicting:
             raise HTTPException(

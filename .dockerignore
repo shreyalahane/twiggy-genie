@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+backend/venv
+venv
+__pycache__
+*.pyc
+*.log
+.vscode
+.idea
