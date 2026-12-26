@@ -9,7 +9,7 @@ Browser (/genie)
    v
 FastAPI backend
    ├── /api/auth, /api/profile, /api/restaurants, /api/cart, /api/orders, /api/eval
-   ├── /api/agent/chat -> LangGraph + Ollama (Qwen2.5:3b)
+   ├── /api/agent/chat -> LangGraph + Groq (hosted) / Ollama (local dev)
    └── /mcp (FastMCP Streamable HTTP, bearer JWT)  <-- MCP clients
           │
           ├── search_restaurants / get_menu
@@ -134,3 +134,13 @@ Distance uses the Haversine formula between restaurant latitude/longitude and th
 2. User confirms.
 3. Agent calls `place_order(confirmation_id)`.
 4. Server verifies confirmation and snapshot, creates order, clears cart.
+
+## Trade-offs
+
+- **Shared MCP tools for the agent and external clients:** one implementation means the same auth and safety checks apply everywhere, at the cost of the agent making HTTP/MCP round trips to its own process.
+- **Deterministic backend guardrails over prompt-only rules:** allergen, diet, budget, city, open-state and confirmation checks live in tools/SQL; the LLM is only a planner. This makes safety testable and consistent, though prompt behaviour can still vary across models.
+- **Server-side confirmation snapshot:** `preview_order` stores a SHA-256 cart snapshot and `place_order` rechecks it, preventing stale or invented confirmations; this adds an extra table/transaction but removes a major ordering risk.
+- **Hosted free-tier LLM with fallback:** Groq keeps the live app self-contained without a local GPU, but free-tier TPM/RPD limits are tight. A compact hosted prompt, capped output tokens and model fallbacks trade some reasoning depth for reliability; local Ollama remains available for development.
+- **SSE over WebSockets:** chat and order tracking use plain FastAPI Server-Sent Events, avoiding extra socket infrastructure while supporting one-way streaming; client-to-server actions still use REST.
+- **Raw SQL transactions for commerce logic:** predictable locking, joins and snapshot checks with PyMySQL/SQLAlchemy; less ORM convenience but explicit control over order consistency.
+- **Simulated order lifecycle:** status advances through an explicit simulator endpoint rather than a real delivery partner; this keeps the demo deterministic and testable, with real tracking/payments left as the next integration step.

@@ -275,6 +275,31 @@ python -m unittest discover -s tests -v
 
 The suite covers JSON parsing, menu formatting, deterministic dish selection, quantity and error guards, delivery distance, order statuses and eval safety rules.
 
+## Test logins
+
+- **Live demo account:** `demo@twiggygenie.com` / `TwiggyDemo123!` — preconfigured in Pune, vegetarian, peanut allergy, ₹500 budget, with a default delivery address. Open `/genie`, log in, and chat.
+- **Fresh account:** use the Sign Up tab in `/genie`, or create a user through `POST /api/auth/signup` and log in with `POST /api/auth/login`.
+- **API/MCP evaluator token:** `POST /api/eval/token` creates a fresh user and returns a bearer token without needing a password.
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| Required REST endpoints and auth/JWT | Implemented and live-verified |
+| Required MCP tools (exact names) | Implemented and live-verified |
+| Dietary, allergen, budget, city, open-state and confirmation-ID guardrails | Implemented in backend tools and rechecked at preview/place |
+| G1 streaming replies + readable tool-call trace | Implemented |
+| G2 `get_usual_order` preference memory | Implemented |
+| G3 live order tracking SSE | Implemented (status advance via simulator endpoint) |
+| Hosted deployment | Live on Railway with hosted MySQL and Groq |
+| Full 25-intent live eval | 24/25 passed; intent 5 above-₹2,000 confirmation remains the known gap |
+
+## AI usage log
+
+- Built with assistance from the opencode AI coding assistant for implementation, refactoring, tests, documentation and deployment configuration; all behaviour was checked with the automated test suite and live end-to-end verification.
+- Runtime chat uses a hosted LLM (Groq `openai/gpt-oss-120b` with fallback) or local Ollama (`qwen2.5:3b` in development). Safety-critical checks remain deterministic Python/SQL in the MCP and REST layers, not prompt-only.
+- Prompts sent to the LLM contain the user's chat messages and the relevant profile/tool context; no secrets or repository credentials are sent to the LLM. AI-generated code and responses were reviewed against the dataset expectations.
+
 ## Known limitations
 
 - The order simulator advances statuses when `POST /api/orders/simulate-status` is called; the SSE tracking stream pushes those changes but does not advance statuses by itself.
